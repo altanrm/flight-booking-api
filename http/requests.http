@@ -1,0 +1,55 @@
+### Requests for the IntelliJ IDEA / VS Code REST Client. Start the app first: ./mvnw spring-boot:run
+### Demo flights start tomorrow (UTC). Change the date below to tomorrow's date.
+
+### Search flights
+GET http://localhost:8080/api/flights?origin=IST&destination=LHR&date=2027-01-10
+
+### One flight
+GET http://localhost:8080/api/flights/1
+
+### Seat map
+GET http://localhost:8080/api/flights/1/seats
+
+### Book a seat
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "flightId": 1,
+  "seatNumber": "12A",
+  "passenger": {
+    "firstName": "Ayse",
+    "lastName": "Yilmaz",
+    "email": "ayse.yilmaz@example.com"
+  }
+}
+
+### Book the same seat again: 409 Conflict
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "flightId": 1,
+  "seatNumber": "12A",
+  "passenger": {
+    "firstName": "Mehmet",
+    "lastName": "Kaya",
+    "email": "mehmet.kaya@example.com"
+  }
+}
+
+### Invalid request: 400 with every invalid field listed
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "flightId": 1,
+  "seatNumber": "99Z",
+  "passenger": { "firstName": "", "lastName": "Kaya", "email": "not-an-email" }
+}
+
+### Get a booking (replace the reference with one returned above)
+GET http://localhost:8080/api/bookings/ABC123
+
+### Cancel a booking
+POST http://localhost:8080/api/bookings/ABC123/cancel

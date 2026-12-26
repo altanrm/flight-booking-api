@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: flight-booking-api
+  datasource:
+    url: jdbc:h2:mem:flightbooking;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: true   # http://localhost:8080/h2-console (JDBC URL above). Local development only.
+  mvc:
+    problemdetails:
+      enabled: true
+
+booking:
+  closes-before-departure: 60m
+  cancellation-deadline: 24h
+  currency: EUR
+
+app:
+  seed:
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
