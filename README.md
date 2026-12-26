@@ -154,6 +154,10 @@ http/requests.http  sample requests for IntelliJ IDEA
 
 
 
+## About this project
+
+This is my personal project. It is a REST API for searching flights, choosing a seat and booking it, without selling the same seat twice. I worked on it together with Claude (Anthropic's AI assistant): I got ideas and support from it throughout the process, including writing the code and the tests. When the project was finished, I tested it both manually and with Claude.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
